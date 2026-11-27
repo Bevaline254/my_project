@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCB Bank - Student Website</title>
+
+    <style>
+        /* CSS STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background-color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* LOGO */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background-color: #00a651;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            color: #003366;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo-text span {
+            color: #00a651;
+        }
+
+        /* NAVIGATION */
+        nav a {
+            text-decoration: none;
+            color: #003366;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #00a651;
+        }
+
+        .menu-btn {
+            display: none;
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(120deg, #003366, #006b45);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            background-color: #00a651;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .hero button:hover {
+            background-color: #008744;
+        }
+
+        /* GENERAL SECTION */
+        section {
+            padding: 50px 7%;
+        }
+
+        section h2 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 25px;
+        }
+
+        /* ABOUT */
+        .about {
+            text-align: center;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* SERVICES */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .service-card h3 {
+            color: #00a651;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            line-height: 1.6;
+        }
+
+        /* CONTACT FORM */
+        form {
+            background-color: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        form button {
+            background-color: #003366;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            margin-top: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #00a651;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            header {
+                align-items: flex-start;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            nav.show {
+                display: flex;
+                flex-direction: column;
+            }
+
+            nav a {
+                padding: 12px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND LOGO -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">KCB</div>
+            <div class="logo-text">KCB <span>BANK</span></div>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+
+        <nav id="navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <div class="hero" id="home">
+        <h1>Welcome to KCB Bank</h1>
+        <p>For People. For Better.</p>
+        <p>Banking solutions designed to help you achieve your goals.</p>
+
+        <button onclick="welcomeMessage()">Learn More</button>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>About KCB Bank</h2>
+
+        <div class="about">
+            <p>
+                KCB Bank is a financial institution that provides banking
+                services to individuals, businesses and organizations.
+                It offers different financial solutions to help customers
+                save, transact and manage their finances.
+            </p>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <h2>Our Services</h2>
+
+        <div class="services">
+
+            <div class="service-card">
+                <h3>💰 Savings</h3>
+                <p>Save money and plan for your future financial goals.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>💳 Cards</h3>
+                <p>Access card services for convenient payments and transactions.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>📱 Digital Banking</h3>
+                <p>Access banking services using digital platforms.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>🏦 Loans</h3>
+                <p>Explore financial solutions for different needs and plans.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+
+        <form id="contactForm">
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" rows="5"
+                      placeholder="Write your message" required></textarea>
+
+            <button type="submit">Submit Message</button>
+
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 KCB Bank Website - Student Project</p>
+        <p>Created using HTML, CSS and JavaScript</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Function to display a welcome message
+        function welcomeMessage() {
+            alert("Welcome to the KCB Bank student website!");
+        }
+
+        // Function to show or hide navigation menu
+        function toggleMenu() {
+            document.getElementById("navigation").classList.toggle("show");
+        }
+
+        // Contact form validation and response
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+
+            alert("Thank you, " + name + "! Your message has been received.");
+
+            document.getElementById("contactForm").reset();
+        });
+
+    </script>
+
+</body>
+</html>
